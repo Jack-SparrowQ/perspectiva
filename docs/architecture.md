@@ -5,11 +5,21 @@ Navegador (React + Vite) ── GET /api/scenarios ──> API (Spring Boot) ─
   respuestas y cálculo                               solo lectura         contenido
 ```
 
-- **Frontend (`frontend/`)**: muestra las pantallas, guarda las respuestas en memoria y calcula los
+- **Frontend (`apps/web/`)**: muestra las pantallas, guarda las respuestas en memoria y calcula los
   resultados. Las respuestas no se envían al servidor y se pierden al recargar.
-- **API (`mindworks-api/`)**: entrega las situaciones activas con sus preguntas, respuestas y pesos.
+- **API (`apps/api/`)**: entrega las situaciones activas con sus preguntas, respuestas y pesos.
 - **PostgreSQL**: guarda el contenido. Hibernate crea o amplía las tablas (`ddl-auto: update`) y
   `data.sql` inserta o actualiza el contenido en cada arranque.
+
+## Organización
+
+El repositorio es un [monorepo](decisions/0001-monorepo.md). En `apps/web/src`:
+
+- `features/`: una carpeta por funcionalidad (`home`, `questionnaire`, `results` y `library`).
+- `components/ui/`: componentes de interfaz compartidos.
+- `lib/`, `types/` y `data/`: cliente de la API, tipos compartidos y patrones.
+
+En `apps/api`, el código Java está organizado por capas.
 
 ## API
 
@@ -23,9 +33,9 @@ Navegador (React + Vite) ── GET /api/scenarios ──> API (Spring Boot) ─
 
 | Contenido                                  | Dónde está                                         |
 | ------------------------------------------ | -------------------------------------------------- |
-| Situaciones, preguntas, respuestas y pesos | `mindworks-api/src/main/resources/data.sql`        |
-| Patrones                                   | `frontend/src/data/patterns.mock.ts`               |
-| Imágenes                                   | `frontend/public/scenary-images` y `library-images` |
+| Situaciones, preguntas, respuestas y pesos | `apps/api/src/main/resources/data.sql`        |
+| Patrones                                   | `apps/web/src/data/patterns.ts`               |
+| Imágenes                                   | `apps/web/public/scenary-images` y `library-images` |
 
 - El `pattern_id` de cada peso debe coincidir con el `id` de un patrón. Nada lo comprueba
   automáticamente.
@@ -33,7 +43,7 @@ Navegador (React + Vite) ── GET /api/scenarios ──> API (Spring Boot) ─
 
 ## Cálculo
 
-Está en `frontend/src/hooks/questionnaire/evaluateAnswers.ts`, sin dependencias de React:
+Está en `apps/web/src/features/questionnaire/evaluateAnswers.ts`, sin dependencias de React:
 
 1. Puntuación = suma de los pesos de las respuestas elegidas.
 2. Porcentaje = puntuación / máximo posible del patrón × 100.
