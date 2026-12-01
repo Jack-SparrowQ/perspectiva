@@ -7,7 +7,6 @@ interface QuestionProps {
   selectedOptionId: string;
   error: string;
   isLastQuestion: boolean;
-  submitting: boolean;
 
   onSelectOption: (optionId: string) => void;
   onNext: () => void;
@@ -18,7 +17,6 @@ export function Question({
   selectedOptionId,
   error,
   isLastQuestion,
-  submitting,
   onNext,
   onSelectOption,
 }: QuestionProps) {
@@ -40,8 +38,8 @@ export function Question({
             {error}
           </p>
         )}
-        <Button size="lg" onClick={onNext} disabled={submitting}>
-          {submitting ? "Guardando…" : isLastQuestion ? "Ver mis resultados" : "Siguiente"}
+        <Button size="lg" onClick={onNext}>
+          {isLastQuestion ? "Ver mis resultados" : "Siguiente"}
         </Button>
       </div>
     </section>

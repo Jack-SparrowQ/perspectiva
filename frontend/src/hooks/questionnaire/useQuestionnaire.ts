@@ -23,7 +23,8 @@ export function useQuestionnaire(questions: Question[]) {
       return;
     }
 
-    setCurrentIndex((previousIndex) => previousIndex + 1);
+    // Repeated clicks on the outgoing question must advance to the same index.
+    setCurrentIndex(currentIndex + 1);
   }
 
   return {

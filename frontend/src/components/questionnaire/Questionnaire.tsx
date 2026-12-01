@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Navigate } from "react-router-dom";
 
@@ -10,14 +9,12 @@ import type { Question as QuestionType } from "../../types/question";
 import { useQuestionnaire } from "../../hooks/questionnaire/useQuestionnaire";
 import { useQuestionnaireAnswers } from "../../hooks/questionnaire/useQuestionnaireAnswers";
 import useQuestionnaireEvaluator from "../../hooks/questionnaire/useQuestionnaireEvaluator";
-import { submitAnswer } from "../../services/api";
 
 interface QuestionnaireProps {
   questions: QuestionType[];
-  evaluationId: string;
 }
 
-export function Questionnaire({ questions, evaluationId }: QuestionnaireProps) {
+export function Questionnaire({ questions }: QuestionnaireProps) {
   const {
     currentIndex,
     currentQuestion,
@@ -28,8 +25,6 @@ export function Questionnaire({ questions, evaluationId }: QuestionnaireProps) {
   } = useQuestionnaire(questions);
 
   const { answers, selectAnswer } = useQuestionnaireAnswers();
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
 
   const evaluation = useQuestionnaireEvaluator(answers, questions);
 
@@ -51,28 +46,7 @@ export function Questionnaire({ questions, evaluationId }: QuestionnaireProps) {
     selectAnswer(currentQuestion.id, optionId);
   }
 
-  async function handleNext() {
-    // The backend rejects a second answer to the same question, so ignore double clicks
-    if (submitting) return;
-
-    if (selectedOptionId) {
-      setSubmitting(true);
-      setSubmitError("");
-
-      try {
-        await submitAnswer(
-          evaluationId,
-          Number(currentQuestion.id),
-          Number(selectedOptionId),
-        );
-      } catch (submitFailure) {
-        setSubmitError((submitFailure as Error).message);
-        return;
-      } finally {
-        setSubmitting(false);
-      }
-    }
-
+  function handleNext() {
     nextQuestion(selectedOptionId);
   }
 
@@ -93,9 +67,8 @@ export function Questionnaire({ questions, evaluationId }: QuestionnaireProps) {
               <Question
                 question={currentQuestion}
                 selectedOptionId={selectedOptionId}
-                error={error || submitError}
+                error={error}
                 isLastQuestion={isLastQuestion}
-                submitting={submitting}
                 onSelectOption={handleSelectOption}
                 onNext={handleNext}
               />

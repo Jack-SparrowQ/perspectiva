@@ -6,6 +6,8 @@ import com.howmy.mindworks_api.model.Question;
 import com.howmy.mindworks_api.model.Scenario;
 import com.howmy.mindworks_api.repository.ScenarioRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -32,7 +34,7 @@ public class ScenarioService {
         Scenario scenario = scenarioRepository
                 .findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Scenario not found")
+                        new ResponseStatusException(HttpStatus.NOT_FOUND, "Scenario not found")
                 );
 
         return toResponse(scenario);

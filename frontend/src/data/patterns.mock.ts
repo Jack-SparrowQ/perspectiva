@@ -12,7 +12,7 @@ export const patternsMock: PatternCognitive[] = [
       "Uso frecuente de suposiciones sobre las intenciones ajenas con frases como: 'Seguro piensa que...', 'Lo hizo porque cree que yo...', 'Se nota que me juzga'.",
     ReflectionQuestions:
       "¿Tengo pruebas reales e irrefutables de que esa persona está pensando eso? ¿Existe alguna otra explicación lógica y neutral para su comportamiento?",
-    urlImg: "src\\assets\\library-images\\lectura-de-mente.jpg",
+    urlImg: "/library-images/lectura-de-mente.jpg",
   },
   {
     id: "2",
@@ -25,7 +25,7 @@ export const patternsMock: PatternCognitive[] = [
       "Tendencia a tomarse las cosas de manera muy personal, usando frases como: 'Es por mi culpa', 'Seguro lo dijo por mí', 'Me lo hace a propósito'.",
     ReflectionQuestions:
       "¿Soy realmente el centro o la causa principal de esta situación? ¿Qué otros factores externos o personales del otro pudieron provocar esto?",
-    urlImg: "src\\assets\\library-images\\personalizacion.jpg",
+    urlImg: "/library-images/personalizacion.jpg",
   },
   {
     id: "3",
@@ -38,7 +38,7 @@ export const patternsMock: PatternCognitive[] = [
       "Uso de lenguaje extremo y fatalista: 'Es el fin del mundo', 'Será un desastre total', 'Mi vida está arruinada', 'Es terrible e insoportable'.",
     ReflectionQuestions:
       "Si ocurriera lo peor, ¿sería realmente el fin del mundo o podría encontrar una forma de superarlo? ¿Cuál es el escenario más realista que probablemente suceda?",
-    urlImg: "src\\assets\\library-images\\catastrofizacion.jpg",
+    urlImg: "/library-images/catastrofizacion.jpg",
   },
   {
     id: "4",
@@ -51,7 +51,7 @@ export const patternsMock: PatternCognitive[] = [
       "Uso constante de palabras absolutas en contextos negativos: 'Siempre', 'Nunca', 'Todos', 'Nadie', 'Todo el tiempo'.",
     ReflectionQuestions:
       "¿Es verdaderamente cierto que *siempre* pasa esto? ¿Puedo recordar alguna situación en el pasado donde ocurrió exactamente lo contrario?",
-    urlImg: "src\\assets\\library-images\\generalizacion-excesiva.jpg",
+    urlImg: "/library-images/generalizacion-excesiva.jpg",
   },
   {
     id: "5",
@@ -64,7 +64,7 @@ export const patternsMock: PatternCognitive[] = [
       "Ver las situaciones como éxito total o fracaso absoluto, bueno o malo, perfecto o inútil. Ausencia de 'zonas grises'.",
     ReflectionQuestions:
       "¿Existen puntos intermedios en esta situación? ¿Un resultado imperfecto borra automáticamente todo mi esfuerzo o mis habilidades reales?",
-    urlImg: "src\\assets\\library-images\\pensamiento-docotomico.jpg",
+    urlImg: "/library-images/pensamiento-docotomico.jpg",
   },
   {
     id: "6",
@@ -77,7 +77,7 @@ export const patternsMock: PatternCognitive[] = [
       "Visión de túnel hacia el error o la crítica. Incapacidad de recordar o valorar lo que salió bien después de un pequeño contratiempo.",
     ReflectionQuestions:
       "¿Me estoy concentrando únicamente en la parte negativa? Si hago una lista, ¿qué cosas positivas o neutrales también están presentes en esta situación?",
-    urlImg: "src\\assets\\library-images\\filtraje.jpg",
+    urlImg: "/library-images/filtraje.jpg",
   },
   {
     id: "7",
@@ -90,7 +90,7 @@ export const patternsMock: PatternCognitive[] = [
       "Basar conclusiones lógicas en estados emocionales momentáneos: 'Siento que soy un inútil, por lo tanto, debo serlo', 'Siento miedo, esto debe ser peligroso'.",
     ReflectionQuestions:
       "¿Tengo pruebas reales de que esto es cierto, más allá de cómo me siento en este momento? ¿Podría mi estado de ánimo estar nublando mi juicio objetivo?",
-    urlImg: "src\\assets\\library-images\\razonamiento-emocional.jpg",
+    urlImg: "/library-images/razonamiento-emocional.jpg",
   },
   {
     id: "8",
@@ -103,7 +103,7 @@ export const patternsMock: PatternCognitive[] = [
       "Actuar como si se tuviera una bola de cristal que solo muestra tragedias futuras. Frases como 'Seguro que voy a fallar', 'Sé que me va a ir mal'.",
     ReflectionQuestions:
       "¿Tengo evidencia irrefutable del futuro? ¿Qué otros desenlaces (positivos o neutros) también son estadísticamente posibles?",
-    urlImg: "src\\assets\\library-images\\anticipacion-negativa.jpg",
+    urlImg: "/library-images/anticipacion-negativa.jpg",
   },
   {
     id: "9",
@@ -116,7 +116,7 @@ export const patternsMock: PatternCognitive[] = [
       "Minimizar los logros con justificaciones: 'Fue pura suerte', 'Cualquiera podría haberlo hecho', 'El profesor fue amable', 'Eso no cuenta'.",
     ReflectionQuestions:
       "¿Por qué me cuesta aceptar mis méritos? Si un amigo cercano lograra esto o tuviera esta cualidad, ¿también le diría que 'no cuenta'?",
-    urlImg: "src\\assets\\library-images\\descalificacion-de-lo-positivo.jpg",
+    urlImg: "/library-images/descalificacion-de-lo-positivo.jpg",
   },
   {
     id: "10",
@@ -129,6 +129,6 @@ export const patternsMock: PatternCognitive[] = [
       "Adoptar una postura de víctima donde siempre 'me hacen', 'me obligan' o 'tienen la culpa'. Rechazo a la autocrítica constructiva.",
     ReflectionQuestions:
       "¿Qué parte de responsabilidad tengo yo en este resultado, por pequeña que sea? ¿Hay algo que yo pueda cambiar o mejorar para que esto no se repita?",
-    urlImg: "src\\assets\\library-images\\externalizacion.jpg",
+    urlImg: "/library-images/externalizacion.jpg",
   },
 ];

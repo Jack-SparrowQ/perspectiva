@@ -73,12 +73,11 @@ export function ResultsPage() {
         ) : (
           <section>
             <h1 className="font-heading mt-0! mb-4! text-4xl! font-semibold! tracking-tight! text-foreground! md:text-6xl!">
-              No apareció ningún patrón marcado
+              Ningún patrón destacó en tus respuestas
             </h1>
             <p className="max-w-[60ch] text-lg leading-relaxed text-foreground/80">
-              Tus respuestas no se inclinaron hacia ninguna distorsión
-              cognitiva. Puedes explorar la biblioteca para conocerlas de todos
-              modos.
+              Esto solo tiene en cuenta los patrones con preguntas suficientes en este cuestionario.
+              Puedes conocerlos todos en la biblioteca.
             </p>
           </section>
         )}
@@ -91,8 +90,9 @@ export function ResultsPage() {
             Todos tus patrones
           </h2>
           <p className="mb-8 text-muted-foreground">
-            Qué tanto apareció cada uno, sobre el máximo posible en este
-            cuestionario.
+            Para los patrones con suficientes preguntas, el porcentaje indica
+            cuánto aparecieron respecto al máximo posible en este cuestionario.
+            Los demás se muestran sin porcentaje ni medidor.
           </p>
 
           <ul className="space-y-5">
@@ -117,34 +117,38 @@ export function ResultsPage() {
                       )}
                     </span>
                     <span className="text-sm text-muted-foreground tabular-nums">
-                      {Math.round(item.normalized)}%
+                      {item.hasEnoughQuestions
+                        ? `${Math.round(item.normalized)}%`
+                        : "Sin preguntas suficientes"}
                     </span>
                   </div>
-                  <div
-                    role="meter"
-                    aria-label={item.name}
-                    aria-valuenow={item.normalized}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    className="h-2 overflow-hidden rounded-full bg-muted"
-                  >
-                    <motion.div
-                      className={`h-full rounded-full ${
-                        isTop
-                          ? "bg-primary"
-                          : isSecondary
-                            ? "bg-primary/55"
-                            : "bg-muted-foreground/35"
-                      }`}
-                      initial={{ width: 0 }}
-                      animate={{ width: `${item.normalized}%` }}
-                      transition={{
-                        duration: 0.7,
-                        delay: 0.2 + i * 0.06,
-                        ease: "easeOut",
-                      }}
-                    />
-                  </div>
+                  {item.hasEnoughQuestions && (
+                    <div
+                      role="meter"
+                      aria-label={item.name}
+                      aria-valuenow={item.normalized}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      className="h-2 overflow-hidden rounded-full bg-muted"
+                    >
+                      <motion.div
+                        className={`h-full rounded-full ${
+                          isTop
+                            ? "bg-primary"
+                            : isSecondary
+                              ? "bg-primary/55"
+                              : "bg-muted-foreground/35"
+                        }`}
+                        initial={{ width: 0 }}
+                        animate={{ width: `${item.normalized}%` }}
+                        transition={{
+                          duration: 0.7,
+                          delay: 0.2 + i * 0.06,
+                          ease: "easeOut",
+                        }}
+                      />
+                    </div>
+                  )}
                 </li>
               );
             })}

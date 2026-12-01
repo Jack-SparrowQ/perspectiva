@@ -2,11 +2,11 @@
 
 INSERT INTO scenarios (id, title, description, category, img_url, display_order, active)
 VALUES
-(1, 'Presentación frente al grupo', 'Estás exponiendo un proyecto frente a tu clase. Durante la presentación olvidas explicar una parte importante y debes continuar.', 'ESCUELA', '/src/assets/scenary-images/presentacion-frente-a-un-grupo.jpg', 1, true),
-(2, 'Mensaje sin respuesta', 'Enviaste un mensaje importante a un amigo hace varias horas, pero todavía no has recibido respuesta.', 'RELACIONES', '/src/assets/scenary-images/mensaje-sin-respuesta.jpg', 2, true),
-(3, 'Resultado inesperado', 'Estudiaste durante varios días para un examen, pero obtuviste una calificación menor de la que esperabas.', 'ESCUELA', '/src/assets/scenary-images/resultado-inesperado.jpg', 3, true),
-(4, 'Trabajo en equipo', 'Durante una reunión propones una idea, pero tus compañeros continúan hablando sin comentarla inmediatamente.', 'TRABAJO', '/src/assets/scenary-images/trabajo-en-equipo.jpg', 4, true),
-(5, 'Problema durante un proyecto', 'Después de varias semanas trabajando en un proyecto aparece un problema que obliga al equipo a modificar una parte de la solución.', 'TRABAJO', '/src/assets/scenary-images/problema-durante-un-proyecto.jpg', 5, true)
+(1, 'Presentación frente al grupo', 'Estás exponiendo un proyecto frente a tu clase. Durante la presentación olvidas explicar una parte importante y debes continuar.', 'ESCUELA', '/scenary-images/presentacion-frente-a-un-grupo.jpg', 1, true),
+(2, 'Mensaje sin respuesta', 'Enviaste un mensaje importante a un amigo hace varias horas, pero todavía no has recibido respuesta.', 'RELACIONES', '/scenary-images/mensaje-sin-respuesta.jpg', 2, true),
+(3, 'Resultado inesperado', 'Estudiaste durante varios días para un examen, pero obtuviste una calificación menor de la que esperabas.', 'ESCUELA', '/scenary-images/resultado-inesperado.jpg', 3, true),
+(4, 'Trabajo en equipo', 'Durante una reunión propones una idea, pero tus compañeros continúan hablando sin comentarla inmediatamente.', 'TRABAJO', '/scenary-images/trabajo-en-equipo.jpg', 4, true),
+(5, 'Problema durante un proyecto', 'Después de varias semanas trabajando en un proyecto aparece un problema que obliga al equipo a modificar una parte de la solución.', 'TRABAJO', '/scenary-images/problema-durante-un-proyecto.jpg', 5, true)
 ON CONFLICT (id) DO UPDATE SET
     title = EXCLUDED.title,
     description = EXCLUDED.description,
@@ -22,7 +22,12 @@ VALUES
 (3, '¿Cuál sería tu reacción más cercana ante este resultado?', 'REACTION', 1, true, 3),
 (4, '¿Qué pensamiento aparecería con mayor facilidad?', 'THOUGHT', 1, true, 4),
 (5, '¿Cómo responderías ante esta nueva dificultad?', 'REACTION', 1, true, 5)
-ON CONFLICT DO NOTHING;
+ON CONFLICT (id) DO UPDATE SET
+    text = EXCLUDED.text,
+    type = EXCLUDED.type,
+    display_order = EXCLUDED.display_order,
+    required = EXCLUDED.required,
+    scenario_id = EXCLUDED.scenario_id;
 
 INSERT INTO answers (id, text, display_order, question_id)
 VALUES
@@ -46,7 +51,10 @@ VALUES
 (18, 'Es un problema que podemos analizar y resolver.', 2, 5),
 (19, 'Todo el trabajo anterior fue inútil.', 3, 5),
 (20, 'Revisaría las posibles causas antes de decidir qué hacer.', 4, 5)
-ON CONFLICT DO NOTHING;
+ON CONFLICT (id) DO UPDATE SET
+    text = EXCLUDED.text,
+    display_order = EXCLUDED.display_order,
+    question_id = EXCLUDED.question_id;
 
 -- pattern_id matches the ids in frontend/src/data/patterns.mock.ts
 INSERT INTO answer_weights (answer_id, pattern_id, weight)
@@ -79,4 +87,5 @@ VALUES
 (19, '5', 1.0),
 (19, '6', 0.75),
 (19, '9', 0.75)
-ON CONFLICT DO NOTHING;
+ON CONFLICT (answer_id, pattern_id) DO UPDATE SET
+    weight = EXCLUDED.weight;

@@ -5,7 +5,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/how_my_mind_works
     username: postgres
-    password: rivera5002
+    password: ${DB_PASSWORD}
 
   sql:
     init:
