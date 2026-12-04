@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "node --test src/features/questionnaire/evaluateAnswers.test.ts",
+    "test": "node --test src/features/questionnaire/evaluateAnswers.test.ts src/features/questionnaire/shuffle.test.ts",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
