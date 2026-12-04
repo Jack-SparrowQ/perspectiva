@@ -22,7 +22,7 @@ export function Library({ patterns }: LibraryProps) {
 
   return (
     <>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-x-12 gap-y-10 md:grid-cols-2">
         {patterns.map((pattern) => (
           <li key={pattern.id}>
             <PatternCard

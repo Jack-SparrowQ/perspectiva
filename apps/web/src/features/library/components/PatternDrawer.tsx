@@ -19,19 +19,19 @@ export function PatternDrawer({
 }: PatternDrawerProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[85svh] gap-0 overflow-y-auto p-0 text-left text-base sm:max-w-2xl [&_[data-slot=dialog-close]]:bg-background/85">
-        {pattern.urlImg && (
-          <img
-            src={pattern.urlImg}
-            alt=""
-            className="aspect-[21/9] w-full object-cover"
-          />
-        )}
-        <div className="p-6 md:p-8">
-          <DialogTitle className="font-heading mb-3 text-3xl leading-tight font-semibold text-foreground">
+      <DialogContent className="max-h-[calc(100svh-2rem)] gap-0 overflow-hidden p-0 pt-20 text-left text-base sm:max-w-2xl">
+        <div className="max-h-[calc(100svh-7rem)] overflow-y-auto p-6 pt-0 md:p-8 md:pt-0">
+          {pattern.urlImg && (
+            <img
+              src={pattern.urlImg}
+              alt=""
+              className="mb-6 max-h-80 w-full object-contain"
+            />
+          )}
+          <DialogTitle className="font-heading mb-3 text-[31px] leading-tight font-semibold text-foreground">
             {pattern.name}
           </DialogTitle>
-          <p className="leading-relaxed text-foreground/80">
+          <p className="leading-relaxed text-muted-foreground">
             {pattern.definition}
           </p>
 
@@ -59,7 +59,7 @@ export function PatternDrawer({
           </dl>
 
           {pattern.ReflectionQuestions && (
-            <figure className="mt-8 rounded-2xl bg-primary/8 p-5 md:p-6">
+            <figure className="mt-8 thought-bubble border border-border bg-card p-5 md:p-6">
               <figcaption className="mb-2 text-sm font-medium text-primary">
                 Preguntas para hacerte
               </figcaption>

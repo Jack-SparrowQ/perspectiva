@@ -16,18 +16,18 @@ interface PatternCardProps {
 
 export function PatternCard({ pattern, onOpen }: PatternCardProps) {
   return (
-    <Card className="h-full pt-0">
+    <Card className="h-full gap-4 rounded-none border-t border-border bg-transparent pt-6 has-[>img:first-child]:pt-6 *:[img:first-child]:rounded-none ring-0 [--card-spacing:0px]">
       {pattern.urlImg ? (
         <img
           src={pattern.urlImg}
           alt=""
-          className="aspect-video w-full object-cover"
+          className="h-auto w-full"
         />
       ) : (
-        <div className="aspect-video w-full bg-primary/8" />
+        <div className="aspect-video w-full bg-muted" />
       )}
       <CardHeader>
-        <CardTitle className="text-lg font-semibold text-foreground">
+        <CardTitle className="text-[25px] font-semibold text-foreground">
           {pattern.name}
         </CardTitle>
         <CardDescription className="text-base leading-relaxed">
@@ -35,7 +35,7 @@ export function PatternCard({ pattern, onOpen }: PatternCardProps) {
         </CardDescription>
       </CardHeader>
       <CardFooter className="mt-auto">
-        <Button className="w-full" onClick={onOpen}>
+        <Button variant="outline" className="w-fit" onClick={onOpen}>
           Explorar
         </Button>
       </CardFooter>

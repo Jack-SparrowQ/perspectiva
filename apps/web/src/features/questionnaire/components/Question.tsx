@@ -24,7 +24,7 @@ export function Question({
     <section aria-labelledby="question-title">
       <h3
         id="question-title"
-        className="font-heading mb-6 text-xl leading-snug font-semibold text-foreground md:text-2xl">
+        className="font-heading mb-6 text-xl leading-snug font-semibold text-foreground md:text-[25px]">
         {question.title}
       </h3>
       <QuestionOptions

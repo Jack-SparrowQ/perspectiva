@@ -33,7 +33,7 @@ export function QuestionPage() {
   }, []);
 
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col px-4 text-left">
+    <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col px-4 text-left md:px-6">
       <nav className="flex shrink-0 items-center justify-between py-5">
         <span className="font-heading text-xl font-semibold text-foreground">
           Perspectiva

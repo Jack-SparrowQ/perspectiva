@@ -1,6 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogFooter } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 
 interface ModalProps {
   title: string;
@@ -16,10 +23,12 @@ export function Modal(props: ModalProps) {
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
       <DialogContent className="text-left">
-        <p className="font-heading text-lg font-semibold text-foreground">
-          {props.title}
-        </p>
-        <p className="text-muted-foreground">{props.description}</p>
+        <DialogHeader className="pr-12">
+          <DialogTitle className="font-heading text-xl font-semibold text-foreground">
+            {props.title}
+          </DialogTitle>
+          <DialogDescription>{props.description}</DialogDescription>
+        </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => navigate("/home")}>
             Salir sin guardar

@@ -30,7 +30,7 @@ export default function HomePage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col px-4 text-left">
+      <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col px-4 text-left md:px-6">
         <nav className="flex shrink-0 items-center justify-between py-5">
           <span className="font-heading text-xl font-semibold text-foreground">
             Perspectiva
@@ -40,12 +40,12 @@ export default function HomePage() {
           </Button>
         </nav>
 
-        <main className="grid flex-1 content-center items-center gap-12 pt-4 pb-16 md:grid-cols-[1.1fr_1fr] md:gap-16">
+        <main className="grid flex-1 content-center items-center gap-8 pt-4 pb-12 md:grid-cols-[1.1fr_1fr] md:gap-16">
           <section>
-            <h1 className="font-heading mt-0! mb-6! text-4xl! leading-[1.08] font-semibold! tracking-tight! text-foreground! md:text-6xl!">
+            <h1 className="font-heading mt-0 mb-6 text-[39px] leading-[1.08] font-semibold tracking-tight text-foreground md:text-[49px]">
               Explora cómo interpretas las situaciones de tu día a día.
             </h1>
-            <p className="max-w-[52ch] text-lg leading-relaxed text-muted-foreground">
+            <p className="max-w-[52ch] text-base leading-relaxed text-muted-foreground">
               Responde a escenas cotidianas y descubre qué patrones de
               pensamiento aparecen más en tu forma de verlas.
             </p>
@@ -60,11 +60,11 @@ export default function HomePage() {
 
           <section
             aria-labelledby="sample"
-            className="rounded-3xl bg-primary/8 p-6 md:p-8"
+            className="rounded-2xl border border-border bg-card p-6 md:p-8"
           >
             <h2
               id="sample"
-              className="font-heading mb-1! text-xl! leading-snug font-semibold! text-foreground! md:text-2xl!"
+              className="font-heading mb-1 text-xl leading-snug font-semibold text-foreground md:text-[25px]"
             >
               Tu amigo no ha respondido tu mensaje en todo el día.
             </h2>
@@ -79,10 +79,10 @@ export default function HomePage() {
                   type="button"
                   aria-pressed={picked === i}
                   onClick={() => setPicked(i)}
-                  className={`rounded-xl border px-4 py-3 text-left transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 ${
+                  className={`thought-bubble min-h-13 border px-4 py-3 text-left transition-[color,background-color,border-color,transform] duration-150 motion-reduce:transition-none active:scale-[0.98] outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
                     picked === i
-                      ? "border-primary bg-background text-foreground"
-                      : "border-transparent bg-background/60 text-foreground/80 hover:bg-background"
+                      ? "border-primary bg-accent text-foreground"
+                      : "border-border bg-card text-foreground hover:bg-muted"
                   }`}
                 >
                   {r.thought}
@@ -90,7 +90,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div aria-live="polite" className="mt-5 min-h-18">
+            <div aria-live="polite" className="mt-5 min-h-32 md:min-h-24">
               <AnimatePresence mode="wait">
                 {reading && (
                   <motion.p
@@ -99,7 +99,7 @@ export default function HomePage() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="leading-relaxed text-foreground/80"
+                    className="leading-relaxed text-muted-foreground"
                   >
                     {reading.pattern ? (
                       <>
