@@ -5,6 +5,11 @@
 @import "@fontsource-variable/outfit";
 
 @custom-variant dark (&:is(.dark *));
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 :root {
   color-scheme: light;
   --paper: oklch(0.972 0.014 85);
