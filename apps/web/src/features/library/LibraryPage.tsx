@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
+import { BrandMark } from "@/components/BrandMark";
 import { Library } from "./components/Library";
 import { libraryService } from "./library.service";
 
@@ -13,10 +14,15 @@ export function LibraryPage() {
       <nav className="flex shrink-0 items-center justify-between py-5">
         <Link
           to="/home"
-          className="font-heading inline-flex min-h-11 items-center rounded-md text-xl font-semibold text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring">
+          className="font-heading inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md text-xl font-semibold whitespace-nowrap text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring">
+          <BrandMark />
           Perspectiva
         </Link>
-        <Button variant="ghost" onClick={() => navigate("/questionnaire")}>
+        <Button
+          variant="ghost"
+          className="px-1 md:px-3"
+          onClick={() => navigate("/questionnaire")}
+        >
           Hacer el cuestionario
         </Button>
       </nav>

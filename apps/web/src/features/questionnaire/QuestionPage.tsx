@@ -4,6 +4,7 @@ import { Questionnaire } from "./components/Questionnaire";
 import { questionService } from "./question.service";
 import { Questionnaire as QuestionnaireType } from "@/components/ui/questionnaire";
 import { Button } from "@/components/ui/button";
+import { BrandMark } from "@/components/BrandMark";
 import type { Question } from "@/types/question";
 
 import Modal from "./components/Modal";
@@ -35,7 +36,8 @@ export function QuestionPage() {
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col px-4 text-left md:px-6">
       <nav className="flex shrink-0 items-center justify-between py-5">
-        <span className="font-heading text-xl font-semibold text-foreground">
+        <span className="font-heading inline-flex shrink-0 items-center gap-2 text-xl font-semibold whitespace-nowrap text-foreground">
+          <BrandMark />
           Perspectiva
         </span>
         <Button variant="ghost" onClick={openModal}>

@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
+import { BrandMark } from "@/components/BrandMark";
 import { patterns } from "@/data/patterns";
 
 const examplePattern = patterns.find((pattern) => pattern.id === "1");
@@ -54,7 +55,8 @@ export default function HomePage() {
       >
         <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col px-4 text-left md:px-6">
           <nav className="flex shrink-0 items-center justify-between py-5">
-            <span className="font-heading text-xl font-semibold text-foreground">
+            <span className="font-heading inline-flex shrink-0 items-center gap-2 text-xl font-semibold whitespace-nowrap text-foreground">
+              <BrandMark />
               Perspectiva
             </span>
             <div className="flex items-center gap-2">
@@ -64,7 +66,11 @@ export default function HomePage() {
               >
                 Cómo funciona
               </a>
-              <Button variant="ghost" onClick={() => navigate("/biblioteca")}>
+              <Button
+                variant="ghost"
+                className="px-1 md:px-3"
+                onClick={() => navigate("/biblioteca")}
+              >
                 Biblioteca de patrones
               </Button>
             </div>
