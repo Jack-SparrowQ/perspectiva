@@ -1,0 +1,13 @@
+
+
+## My AI workflow
+
+/planning
+AGENTS.md
+CLAUDE.md
+
+## Dependencies
+
+/node_modules
+.env*
+.un*
