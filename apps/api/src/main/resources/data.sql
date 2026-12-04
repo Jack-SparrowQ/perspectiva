@@ -21,7 +21,11 @@ VALUES
 (2, '¿Cómo interpretarías inicialmente esta situación?', 'THOUGHT', 1, true, 2),
 (3, '¿Cuál sería tu reacción más cercana ante este resultado?', 'REACTION', 1, true, 3),
 (4, '¿Qué pensamiento aparecería con mayor facilidad?', 'THOUGHT', 1, true, 4),
-(5, '¿Cómo responderías ante esta nueva dificultad?', 'REACTION', 1, true, 5)
+(5, '¿Cómo responderías ante esta nueva dificultad?', 'REACTION', 1, true, 5),
+-- Draft content pending RP-05 psychological review.
+(6, 'Si esa calificación te hiciera sentir mucha frustración, ¿qué pensarías?', 'EMOTION', 2, true, 3),
+(7, 'Si en ese momento sintieras vergüenza, ¿qué pensarías?', 'EMOTION', 2, true, 4),
+(8, '¿Qué pensarías sobre la causa del problema?', 'THOUGHT', 2, true, 5)
 ON CONFLICT (id) DO UPDATE SET
     text = EXCLUDED.text,
     type = EXCLUDED.type,
@@ -50,7 +54,19 @@ VALUES
 (17, 'Esto demuestra que el proyecto no va a funcionar.', 1, 5),
 (18, 'Es un problema que podemos analizar y resolver.', 2, 5),
 (19, 'Todo el trabajo anterior fue inútil.', 3, 5),
-(20, 'Revisaría las posibles causas antes de decidir qué hacer.', 4, 5)
+(20, 'Revisaría las posibles causas antes de decidir qué hacer.', 4, 5),
+(21, 'Si me siento así de mal, es porque de verdad soy un fracaso.', 1, 6),
+(22, 'Me siento mal, pero eso no define lo que puedo lograr.', 2, 6),
+(23, 'El profesor calificó injustamente; no fue mi culpa.', 3, 6),
+(24, 'Es normal sentirme así; después revisaré el examen con calma.', 4, 6),
+(25, 'Siento vergüenza, así que seguro hice el ridículo.', 1, 7),
+(26, 'La vergüenza es incómoda, pero no significa que mi idea fuera mala.', 2, 7),
+(27, 'Mis compañeros siempre me hacen sentir así; es culpa de ellos.', 3, 7),
+(28, 'Podría retomar la idea más tarde, cuando haya oportunidad.', 4, 7),
+(29, 'Es culpa de alguien del equipo que no hizo bien su parte.', 1, 8),
+(30, 'Probablemente varios factores contribuyeron al problema.', 2, 8),
+(31, 'Tengo un mal presentimiento, así que seguro todo saldrá mal.', 3, 8),
+(32, 'Hablaría con el equipo para entender qué pasó.', 4, 8)
 ON CONFLICT (id) DO UPDATE SET
     text = EXCLUDED.text,
     display_order = EXCLUDED.display_order,
@@ -86,6 +102,16 @@ VALUES
 (17, '4', 0.5),
 (19, '5', 1.0),
 (19, '6', 0.75),
-(19, '9', 0.75)
+(19, '9', 0.75),
+(21, '7', 1.0),
+(21, '4', 0.5),
+(23, '10', 1.0),
+(25, '7', 1.0),
+(25, '1', 0.5),
+(27, '10', 1.0),
+(27, '4', 0.5),
+(29, '10', 1.0),
+(31, '7', 0.75),
+(31, '8', 0.75)
 ON CONFLICT (answer_id, pattern_id) DO UPDATE SET
     weight = EXCLUDED.weight;
