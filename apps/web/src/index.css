@@ -145,6 +145,9 @@
     @apply font-sans;
     font-size: 16px;
   }
+  html:has([data-page="home"]) {
+    background-color: var(--petrol-wash);
+  }
   body {
     @apply bg-background text-foreground;
     margin: 0;

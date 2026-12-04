@@ -45,6 +45,7 @@ export default function HomePage() {
   return (
     <MotionConfig reducedMotion="user">
       <div
+        data-page="home"
         className="min-h-svh w-full"
         style={{
           backgroundImage:
@@ -86,6 +87,12 @@ export default function HomePage() {
                 >
                   Comenzar el cuestionario
                 </Button>
+                <a
+                  href="#como-funciona"
+                  className="mt-2 flex min-h-11 w-fit items-center rounded-xl text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring md:hidden"
+                >
+                  ¿Cómo funciona?
+                </a>
               </section>
 
               <section
@@ -121,6 +128,11 @@ export default function HomePage() {
                 </div>
 
                 <div aria-live="polite" className="mt-5 min-h-32 md:min-h-24">
+                  {!reading && (
+                    <p className="leading-relaxed text-muted-foreground">
+                      Elige una opción para ver qué patrón se parece.
+                    </p>
+                  )}
                   <AnimatePresence mode="wait">
                     {reading && (
                       <motion.p
@@ -225,7 +237,7 @@ export default function HomePage() {
                       <p className="mb-2 text-sm text-foreground md:text-base">
                         {pattern?.name}
                       </p>
-                      <div aria-hidden="true" className="h-1.5 rounded-full bg-muted">
+                      <div aria-hidden="true" className="h-1.5 rounded-full bg-[var(--line)]">
                         <div className={`h-full rounded-full ${fill}`} />
                       </div>
                     </li>
@@ -280,7 +292,7 @@ export default function HomePage() {
                   Conoce los {patterns.length} patrones de pensamiento que aparecen
                   en el cuestionario, con ejemplos y preguntas para reflexionar.
                 </p>
-                <div className="mt-8 grid gap-8 md:grid-cols-3">
+                <div className="mt-8 grid grid-cols-2 gap-3 min-[360px]:grid-cols-3 md:gap-8">
                   {patterns.slice(0, 3).map((pattern) => (
                     <figure key={pattern.id}>
                       <img
@@ -291,7 +303,7 @@ export default function HomePage() {
                         height={768}
                         className="h-auto w-full"
                       />
-                      <figcaption className="font-heading mt-4 text-xl font-semibold text-foreground">
+                      <figcaption className="font-heading mt-4 text-sm font-semibold text-foreground hyphens-auto [overflow-wrap:anywhere] md:text-xl">
                         {pattern.name}
                       </figcaption>
                     </figure>
