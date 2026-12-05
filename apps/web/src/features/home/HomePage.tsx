@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/BrandMark";
 import { patterns } from "@/data/patterns";
+import { assetUrl } from "@/lib/assetUrl";
 
 const examplePattern = patterns.find((pattern) => pattern.id === "1");
 const exampleRows = [
@@ -302,7 +303,7 @@ export default function HomePage() {
                   {patterns.slice(0, 3).map((pattern) => (
                     <figure key={pattern.id}>
                       <img
-                        src={pattern.urlImg}
+                        src={pattern.urlImg ? assetUrl(pattern.urlImg) : undefined}
                         alt={pattern.name}
                         loading="lazy"
                         width={1408}

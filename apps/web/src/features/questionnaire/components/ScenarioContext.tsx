@@ -1,4 +1,5 @@
 import type { ScenarioContext as ScenarioContextType } from "@/types/scenarioContext";
+import { assetUrl } from "@/lib/assetUrl";
 
 interface ScenarioContextProps {
   content: ScenarioContextType;
@@ -11,7 +12,7 @@ export function ScenarioContext({ content }: ScenarioContextProps) {
       className="min-w-0">
       {content.imgUrl && (
         <img
-          src={content.imgUrl}
+          src={assetUrl(content.imgUrl)}
           alt=""
           className="mb-6 max-h-48 w-full object-contain md:max-h-80"
         />

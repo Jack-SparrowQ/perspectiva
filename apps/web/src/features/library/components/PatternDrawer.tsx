@@ -5,6 +5,7 @@ import {
 } from "@/components/ui/dialog";
 
 import type { PatternCognitive } from "@/types/patternCognitive";
+import { assetUrl } from "@/lib/assetUrl";
 
 interface PatternDrawerProps {
   pattern: PatternCognitive;
@@ -23,7 +24,7 @@ export function PatternDrawer({
         <div className="max-h-[calc(100svh-7rem)] overflow-y-auto p-6 pt-0 md:p-8 md:pt-0">
           {pattern.urlImg && (
             <img
-              src={pattern.urlImg}
+              src={assetUrl(pattern.urlImg)}
               alt=""
               className="mb-6 max-h-80 w-full object-contain"
             />

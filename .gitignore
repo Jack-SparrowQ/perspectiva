@@ -11,3 +11,4 @@ CLAUDE.md
 /node_modules
 .env*
 .un*
+apps/web/public/data/

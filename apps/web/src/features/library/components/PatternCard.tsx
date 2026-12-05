@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { assetUrl } from "@/lib/assetUrl";
 import {
   Card,
   CardDescription,
@@ -19,7 +20,7 @@ export function PatternCard({ pattern, onOpen }: PatternCardProps) {
     <Card className="h-full gap-4 rounded-none border-t border-border bg-transparent pt-6 has-[>img:first-child]:pt-6 *:[img:first-child]:rounded-none ring-0 [--card-spacing:0px]">
       {pattern.urlImg ? (
         <img
-          src={pattern.urlImg}
+          src={assetUrl(pattern.urlImg)}
           alt=""
           className="h-auto w-full"
         />

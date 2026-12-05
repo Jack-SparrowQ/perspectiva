@@ -10,7 +10,7 @@
     "build": "npm run build:web && npm run build:api",
     "build:web": "npm run build -w @perspectiva/web",
     "build:api": "node scripts/mvnw.mjs -DskipTests package",
-    "test": "npm run test -w @perspectiva/web",
+    "test": "npm run test -w @perspectiva/web && node --test scripts/export-scenarios.test.mjs",
     "test:api": "node scripts/mvnw.mjs test",
     "lint": "npm run lint -w @perspectiva/web"
   }
