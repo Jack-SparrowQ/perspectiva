@@ -1,102 +1,93 @@
 # Perspectiva — ¿Cómo funciona mi mente?
 
-Aplicación web educativa y anónima para explorar patrones de pensamiento a partir de situaciones
-cotidianas. **No es una herramienta de diagnóstico.**
+Una página web para descubrir, a partir de situaciones del día a día, qué formas de pensar aparecen
+más en tu manera de interpretar lo que te pasa.
 
-## Estructura
+**Pruébala aquí: <https://jack-sparrowq.github.io/perspectiva/>**
 
-```text
-apps/
-  web/      React + Vite (npm workspace)
-  api/      Spring Boot + PostgreSQL (Maven)
-docs/       requisitos, arquitectura y decisiones
-scripts/    utilidades para los comandos de la raíz
-```
+> **No es un diagnóstico.** Perspectiva es una herramienta educativa. Si algo de lo que sientes te
+> preocupa, habla con una persona profesional de la salud mental.
 
-## Requisitos
+![Página de inicio de Perspectiva](docs/screenshots/inicio.png)
 
-Para la web: Node.js 24. No necesita API ni base de datos, tampoco en desarrollo.
+## Cómo funciona
 
-Para ejecutar la API opcional: Java 21 o posterior y PostgreSQL con una base llamada
-`how_my_mind_works`.
+1. **Lees una situación cotidiana**, como un mensaje que no te contestan, y eliges la respuesta que
+   más se parece a lo que pensarías. Son 8 preguntas, en un orden distinto cada vez.
 
-## Ejecutar en desarrollo (PowerShell)
+   ![Una pregunta del cuestionario](docs/screenshots/pregunta.png)
 
-Ejecuta todos los comandos desde la raíz del repositorio. La primera vez, instala las dependencias:
+2. **Ves tus resultados:** el patrón de pensamiento que más apareció en tus respuestas, cómo se ve
+   en el día a día y una pregunta para hacerte la próxima vez que te pase.
+
+   ![Página de resultados](docs/screenshots/resultados.png)
+
+3. **Exploras la biblioteca:** los 10 patrones explicados con ejemplos e ilustraciones.
+
+   ![Biblioteca de patrones](docs/screenshots/biblioteca.png)
+
+## Tus respuestas son tuyas
+
+No hace falta registrarse. Tus respuestas no se envían ni se guardan en ningún lado: se quedan en tu
+navegador y desaparecen al cerrar la página.
+
+## También en el teléfono
+
+<img src="docs/screenshots/telefono.png" alt="Perspectiva en un teléfono" width="300">
+
+## Estado del proyecto
+
+El contenido de las preguntas todavía está pendiente de revisión por una persona especialista en
+psicología.
+
+---
+
+## Para quien trabaja en el proyecto
+
+### Abrirla en tu computadora
+
+Necesitas [Node.js](https://nodejs.org/) 24. Desde la carpeta del proyecto, en PowerShell:
 
 ```powershell
 npm.cmd install
-```
-
-Inicia la web:
-
-```powershell
 npm.cmd run dev:web
 ```
 
-Abre <http://localhost:5173>. Antes de iniciar Vite, `predev` genera automáticamente
-`apps/web/public/data/scenarios.json` desde `apps/api/src/main/resources/data.sql`. La web carga ese
-JSON estático; no hace peticiones a la API. `prebuild` también lo regenera antes de compilar.
+Después abre <http://localhost:5173>.
 
-Para actualizar el contenido, edita `data.sql`; no edites el JSON generado (está ignorado por Git).
-Puedes generarlo sin iniciar ningún servidor:
+### Cambiar las preguntas
+
+Las situaciones, preguntas y respuestas están en `apps/api/src/main/resources/data.sql`. Edita solo
+ese archivo: la página toma de ahí el contenido cada vez que se abre o se publica. Si hay un error
+(por ejemplo, una respuesta sin pregunta), avisa y no continúa.
+
+### Publicar cambios
+
+La página se publica sola cada vez que se suben cambios a la rama `master`. No hay servidor ni base
+de datos que mantener.
+
+### Comprobar que todo funciona
 
 ```powershell
-node scripts/export-scenarios.mjs
+npm.cmd test
 ```
 
-El exportador valida tablas, referencias y un mínimo de dos respuestas por pregunta, y muestra
-los recuentos. Solo exporta escenarios activos y conserva el orden de preguntas y respuestas.
+### Servidor opcional
 
-### API local opcional
-
-La API se conecta con el usuario `postgres` y lee la contraseña de `DB_PASSWORD`.
-Al arrancar, crea o amplía las tablas y actualiza el contenido desde `data.sql`.
+La carpeta `apps/api` tiene un servidor (Java y PostgreSQL) que ya no es necesario para la página.
+Para usarlo, define la contraseña de la base y arráncalo:
 
 ```powershell
 $env:DB_PASSWORD = "<tu contraseña>"
 npm.cmd run dev:api
 ```
 
-La API sigue disponible en el puerto 8080 para uso local. La web ya no depende de ella.
+**`npm run test:api` escribe en la base de datos configurada**, por eso no forma parte de
+`npm test`.
 
-## Publicar en GitHub Pages
+### Más información
 
-Antes de habilitar Pages, valida la revisión psicológica RP-05 del contenido. Después de revisar e
-integrar estos cambios, configura **Settings → Pages → Build and deployment → Source → GitHub
-Actions** en el repositorio y publica los cambios en `master`.
-
-El workflow `.github/workflows/pages.yml` se ejecuta con cada push a `master` o manualmente mediante
-`workflow_dispatch`: instala con `npm ci`, ejecuta las pruebas y compila la web con
-`VITE_BASE=/perspectiva/`. Genera el JSON, copia `index.html` a `404.html` para enlaces profundos
-como `/perspectiva/biblioteca` y despliega `apps/web/dist`. No requiere Java, base de datos,
-contraseñas ni secretos de producción. Los cambios de contenido necesitan un commit y otro despliegue.
-
-El desarrollo y la compilación local usan `/` por defecto. Para compilar bajo la ruta de Pages:
-
-```powershell
-$env:VITE_BASE = "/perspectiva/"
-npm.cmd run build:web
-Remove-Item Env:VITE_BASE
-```
-
-## Comprobaciones
-
-| Comando             | Qué hace                                                        |
-| ------------------- | --------------------------------------------------------------- |
-| `npm test`          | Pruebas del cálculo, del orden aleatorio y del exportador a JSON |
-| `npm run lint`      | Lint de la web                                                  |
-| `npm run build`     | Compila la web y la API, sin ejecutar las pruebas de la API     |
-| `npm run build:web` | Compila solo la web                                             |
-| `npm run build:api` | Compila solo la API, sin ejecutar sus pruebas                   |
-| `npm run test:api`  | Comprueba que la API arranca                                    |
-
-**`npm run test:api` se conecta a la base configurada y ejecuta `data.sql`**, así que también
-necesita `DB_PASSWORD`. Por eso no forma parte de `npm test`.
-
-## Documentación
-
-- [Requisitos y decisiones](docs/requirements.md)
+- [Requisitos](docs/requirements.md)
 - [Arquitectura](docs/architecture.md)
-- [Decisión: monorepo](docs/decisions/0001-monorepo.md)
-- [Decisión: web estática](docs/decisions/0002-static-site.md)
+- [Decisión: un solo repositorio](docs/decisions/0001-monorepo.md)
+- [Decisión: página sin servidor](docs/decisions/0002-static-site.md)
