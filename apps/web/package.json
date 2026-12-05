@@ -4,8 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node ../../scripts/export-scenarios.mjs",
     "dev": "vite",
     "test": "node --test src/features/questionnaire/evaluateAnswers.test.ts src/features/questionnaire/shuffle.test.ts",
+    "prebuild": "node ../../scripts/export-scenarios.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
